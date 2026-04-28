@@ -1,0 +1,153 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #F7F9FB; 
+}
+
+.container {
+    flex: 1;
+    justify-content: center; 
+    align-items: center; 
+}
+
+.block {
+    width: 680px;
+    border-radius: 16px;
+    padding: 24px 72px; /* Symmetric padding for top/bottom and left/right */
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+}
+
+p {
+    text-align: center;
+    color: #00000066;
+}
+
+h2 {
+    text-align: center;
+}
+
+h6 {
+    color: #1C1C1C;
+}
+
+form {
+    width: 388px; 
+}
+
+a {
+    color: black;
+    text-decoration: none;
+}
+
+.form-group input {
+    width: 388px; 
+    height: 40px; 
+    border-radius: 8px; 
+    border: 1px solid #0000001A;
+    padding: 8px 16px; 
+}
+
+.form-group-row {
+    display: flex;
+    gap: 28px; 
+}
+
+.form-group-row input {
+    flex: 1; 
+    height: 40px; 
+    border-radius: 8px; 
+    padding: 8px 16px; 
+    border: 1px solid #0000001A;
+}
+
+.form button {
+    background: #0000000D;
+}
+
+.toggle-button {
+    flex: 1; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 48px;
+    border-radius: 8px;
+    border: 1px solid #0000001A;
+    background-color: #F5EFE7;
+    cursor: pointer;
+}
+
+.toggle-button img {
+    width: 20px; 
+    height: 20px; 
+}
+
+footer {
+    height: 46px;
+    width: 100%; 
+    background-color: #16423c; 
+    color: #ffffff; 
+    text-align: center;
+    padding-top: 10px;
+    margin-top: auto; 
+}
+
+
+.book-image{
+    height: 200px;
+}
+
+.bg-white{
+    background: #FFFFFF;
+}
+
+.nav-con{
+    height: 60px; position: relative;
+}
+
+
+.logo-img{
+    height: 30px;
+}
+
+.search-bar-btn{
+    position: absolute; left: 50%; transform: translateX(-50%); background: #0000000D;
+}
+
+.search-bar{
+    max-width: 500px; width: 100%;
+}
+
+.buy-now{
+    width: 100px; height: 36px; border-radius: 7.2px; padding: 7.2px 14.4px; background-color: #16423C; color: #FFFFFF;
+}
+
+.welcome{
+     background-color: #F5EFE7;  border-radius: 15px; flex: 0;
+}
+
+.welcome-text{
+    color: #000000; text-align: left;
+}
+
+.text-dark1{
+    color: #000000;
+}
+
+.text-left{
+    text-align: left
+}
+
+
+.icon{
+    height: 1.5em; width: auto; margin-right: 8px;
+}
+
+.ps-5{
+    padding-left: 5%;
+}

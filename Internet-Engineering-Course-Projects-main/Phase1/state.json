@@ -1,0 +1,107 @@
+{
+  "rooms" : [ {
+    "room_id" : 1,
+    "bookings" : [ {
+      "check_out" : "2024-01-02 16:00:00",
+      "check_in" : "2024-01-01 08:00:00",
+      "id" : 1,
+      "customer" : {
+        "phone" : "09101231212",
+        "name" : "Ali Rezaei",
+        "age" : 18,
+        "ssn" : 12345
+      }
+    }, {
+      "check_out" : "2024-01-03 23:00:00",
+      "check_in" : "2024-01-01 10:00:00",
+      "id" : 2,
+      "customer" : {
+        "phone" : "09101544212",
+        "name" : "Sara Mohammadi",
+        "age" : 27,
+        "ssn" : 12312
+      }
+    }, {
+      "check_out" : "2024-01-02 16:00:00",
+      "check_in" : "2024-01-01 03:00:00",
+      "id" : 3,
+      "customer" : {
+        "phone" : "09331231418",
+        "name" : "Hassan Jafari",
+        "age" : 11,
+        "ssn" : 37265
+      }
+    } ],
+    "capacity" : 3
+  }, {
+    "room_id" : 2,
+    "bookings" : [ {
+      "check_out" : "2024-01-02 22:30:00",
+      "check_in" : "2024-01-01 05:30:00",
+      "id" : 4,
+      "customer" : {
+        "phone" : "09331222118",
+        "name" : "Maryam Ahmadi",
+        "age" : 8,
+        "ssn" : 87269
+      }
+    } ],
+    "capacity" : 5
+  }, {
+    "room_id" : 3,
+    "bookings" : [ {
+      "check_out" : "2024-01-04 12:00:00",
+      "check_in" : "2024-01-02 09:00:00",
+      "id" : 5,
+      "customer" : {
+        "phone" : "09221134567",
+        "name" : "Mehdi Ebrahimi",
+        "age" : 22,
+        "ssn" : 56789
+      }
+    } ],
+    "capacity" : 2
+  }, {
+    "room_id" : 4,
+    "bookings" : [ {
+      "check_out" : "2024-01-07 18:00:00",
+      "check_in" : "2024-01-05 15:00:00",
+      "id" : 6,
+      "customer" : {
+        "phone" : "09351122334",
+        "name" : "Amin Farhadi",
+        "age" : 45,
+        "ssn" : 99887
+      }
+    } ],
+    "capacity" : 1
+  }, {
+    "room_id" : 5,
+    "bookings" : [ {
+      "check_out" : "2024-01-06 20:00:00",
+      "check_in" : "2024-01-03 07:00:00",
+      "id" : 7,
+      "customer" : {
+        "phone" : "09178889999",
+        "name" : "Fatemeh Saeedi",
+        "age" : 33,
+        "ssn" : 77889
+      }
+    } ],
+    "capacity" : 4
+  }, {
+    "room_id" : 6,
+    "bookings" : [ {
+      "check_out" : "2024-01-08 14:00:00",
+      "check_in" : "2024-01-04 11:30:00",
+      "id" : 8,
+      "customer" : {
+        "phone" : "09381231429",
+        "name" : "Reza Karimi",
+        "age" : 30,
+        "ssn" : 11111
+      }
+    } ],
+    "capacity" : 6
+  } ]
+}

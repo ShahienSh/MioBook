@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart & Checkout</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+    <!-- <link href="../Static/css/bootstrap-5.3.3-dist/bootstrap.min.css" rel="stylesheet"> -->
+    <link href="../Static/css/bootstrap-5.3.3-dist/bootstrap.css" rel="stylesheet">
+    <link href="../Static/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar bg-white" >
+        <div class="container-fluid d-flex align-items-center nav-con">
+            <!-- Left elements (Logo) -->
+            <div class="d-flex ps-5" >
+                <a class="navbar-brand me-2 mb-1" href="#">
+                    <img class="logo-img" src="../Static/images/logo.png" alt="Logo" />
+                </a>
+            </div>
+
+            <!-- Centered Search Bar with Dropdown -->
+            <div class="d-flex justify-content-center align-items-center search-bar-btn">
+                <!-- Dropdown for Search Category -->
+                <div class="dropdown me-2">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                        Author
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <li><a class="dropdown-item" href="#">Author</a></li>
+                        <li><a class="dropdown-item" href="#">Book</a></li>
+                    </ul>
+                </div>
+
+                <!-- Search Bar -->
+                <form class="input-group w-auto my-auto d-none d-sm-flex search-bar">
+                    <input
+                        autocomplete="off"
+                        type="search"
+                        class="form-control rounded w-25"
+                        placeholder="Search"
+                    />
+                    <span class="input-group-text border-0 d-none d-lg-flex">
+                        <i class="fas fa-search"></i>
+                    </span>
+                </form>
+            </div>
+
+            <!-- Right elements (Placeholder for future content) -->
+            <div>
+                <button type="button" class="form-control buy-now" >
+                    Buy now
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar -->
+
+    <br>
+
+        <div  class="container my-5 d-block">
+            <div class="row g-4">
+                <!-- Credit Balance (8 columns) -->
+                <div class="col-md-8">
+                    <div class="card p-4">
+                        <h2>$1,000</h2>
+                        <input type="text" class="form-control my-2" placeholder="$Amount">
+                        <button class="btn btn-secondary w-100" disabled>Add more credit</button>
+                    </div>
+                </div>
+                
+                <!-- User Info (4 columns) -->
+                <div class="col-md-4">
+                    <div class="card p-4 text-center">
+                        <!-- User Name -->
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <img src="../Static/images/user1-Icon.png" class="icon">
+                            <h5 class="mb-0">SanaNavaei</h5>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="d-flex align-items-center justify-content-center">
+                            <img src="../Static/images/email-Icon.png" class="icon">
+                            <p class="mb-0">sana.savaie@gmail.com</p>
+                        </div>
+                        <button class="btn btn-light mt-3">Logout</button>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <!-- Cart Section -->
+            <div class="card p-4 mt-4">
+                <h3><i class="bi bi-cart"></i> Cart</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Author</th>
+                            <th>Price</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="../Static/images/Avatar.png" alt="Book" width="50"></td>
+                            <td>The Design of Books</td>
+                            <td>Debbie Berne</td>
+                            <td>$18.00</td>
+                            <td>
+                                <button class="btn btn-outline-secondary">-</button>
+                                <span class="mx-2">1</span>
+                                <button class="btn btn-outline-secondary">+</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><img src="../Static/images/Avatar.png" alt="Book" width="50"></td>
+                            <td>The Design of Books</td>
+                            <td>Debbie Berne</td>
+                            <td>$18.00</td>
+                            <td>
+                                <button class="btn btn-outline-secondary">-</button>
+                                <span class="mx-2">1</span>
+                                <button class="btn btn-outline-secondary">+</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="btn btn-dark w-100">Purchase</button>
+            </div>
+            
+            <!-- History Section -->
+            <div class="card p-4 mt-4">
+                <h3><i class="bi bi-clock-history"></i> History</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Author</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="../Static/images/Avatar.png" alt="Book" width="50"></td>
+                            <td>The Design of Books</td>
+                            <td>Debbie Berne</td>
+                            <td>$18.00</td>
+                            <td>1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    
+    <!-- Footer -->
+    <footer>
+        <div>
+            Copyright © 2025 - MioBook
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="../Static/js/bootstrap-5.3.3-dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script> -->
+</body>
+</html>

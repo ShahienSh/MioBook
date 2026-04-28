@@ -1,0 +1,136 @@
+{
+  "customers": [
+    {
+      "ssn": 12345,
+      "name": "Ali Rezaei",
+      "phone": "09101231212",
+      "age": 18
+    },
+    {
+      "ssn": 12312,
+      "name": "Sara Mohammadi",
+      "phone": "09101544212",
+      "age": 27
+    },
+    {
+      "ssn": 37265,
+      "name": "Hassan Jafari",
+      "phone": "09331231418",
+      "age": 11
+    },
+    {
+      "ssn": 87269,
+      "name": "Maryam Ahmadi",
+      "phone": "09331222118",
+      "age": 8
+    },
+    {
+      "ssn": 11111,
+      "name": "Reza Karimi",
+      "phone": "09381231429",
+      "age": 30
+    },
+    {
+      "ssn": 56789,
+      "name": "Mehdi Ebrahimi",
+      "phone": "09221134567",
+      "age": 22
+    },
+    {
+      "ssn": 99887,
+      "name": "Amin Farhadi",
+      "phone": "09351122334",
+      "age": 45
+    },
+    {
+      "ssn": 77889,
+      "name": "Fatemeh Saeedi",
+      "phone": "09178889999",
+      "age": 33
+    }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "capacity": 3
+    },
+    {
+      "id": 2,
+      "capacity": 5
+    },
+    {
+      "id": 3,
+      "capacity": 2
+    },
+    {
+      "id": 4,
+      "capacity": 1
+    },
+    {
+      "id": 5,
+      "capacity": 4
+    },
+    {
+      "id": 6,
+      "capacity": 6
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "room_id": 1,
+      "customer_id": 12345,
+      "check_in": "2024-01-01 08:00:00",
+      "check_out": "2024-01-02 16:00:00"
+    },
+    {
+      "id": 2,
+      "room_id": 1,
+      "customer_id": 12312,
+      "check_in": "2024-01-01 10:00:00",
+      "check_out": "2024-01-03 23:00:00"
+    },
+    {
+      "id": 3,
+      "room_id": 1,
+      "customer_id": 37265,
+      "check_in": "2024-01-01 03:00:00",
+      "check_out": "2024-01-02 16:00:00"
+    },
+    {
+      "id": 4,
+      "room_id": 2,
+      "customer_id": 87269,
+      "check_in": "2024-01-01 05:30:00",
+      "check_out": "2024-01-02 22:30:00"
+    },
+    {
+      "id": 5,
+      "room_id": 3,
+      "customer_id": 56789,
+      "check_in": "2024-01-02 09:00:00",
+      "check_out": "2024-01-04 12:00:00"
+    },
+    {
+      "id": 6,
+      "room_id": 4,
+      "customer_id": 99887,
+      "check_in": "2024-01-05 15:00:00",
+      "check_out": "2024-01-07 18:00:00"
+    },
+    {
+      "id": 7,
+      "room_id": 5,
+      "customer_id": 77889,
+      "check_in": "2024-01-03 07:00:00",
+      "check_out": "2024-01-06 20:00:00"
+    },
+    {
+      "id": 8,
+      "room_id": 6,
+      "customer_id": 11111,
+      "check_in": "2024-01-04 11:30:00",
+      "check_out": "2024-01-08 14:00:00"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+/* General layout */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #F7F9FB;
+  }
+  
+  .text-group h2 {
+    margin-top: 10px; /* می‌توانید این مقدار را تغییر دهید */
+  }
+  
+
+  #root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  main {
+    flex: 1;
+  }
+  
+  .block {
+    top: 282px;
+    left: 380px;
+    padding: 48px 145px;
+    gap: 28px;
+    width: 100%;
+    max-width: 680px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .text-group {
+    height: 64px;
+    gap: 8px;
+  }
+  
+  .form-group input {
+    width: 100%;
+    max-width: 388px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #0000001A;
+    padding: 8px 16px;
+  }
+  
+  .form-group input.error {
+    border: 1px solid red !important;
+  }
+  
+  .form-control.btn-primary {
+    background-color: #16423C;
+    border: none;
+    max-width: 388px;
+    width: 100%;
+  }
+  
+  h2 {
+    text-align: center;
+    color: #1C1C1C;
+  }
+  
+  p {
+    text-align: center;
+    color: #00000066;
+  }
+  
+  a {
+    color: black;
+    text-decoration: none;
+  }
+  
+  a:hover {
+    text-decoration: underline;
+  }
+  
+  footer {
+    background-color: #16423c;
+    color: #ffffff;
+    text-align: center;
+    width: 100vw;
+    padding: 10px 0;
+    box-sizing: border-box;
+  }
+  
+  .form-group-row {
+    display: flex;
+    gap: 28px;
+  }
+  
+  .form-group-row input {
+    flex: 1;
+    height: 40px;
+    border-radius: 8px;
+    padding: 8px 16px;
+    border: 1px solid #0000001A;
+  }
+  
+  .toggle-button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 48px;
+    border-radius: 8px;
+    border: 1px solid #0000001A;
+    background-color: #FFFFFF;
+    cursor: pointer;
+  }
+  
+  .toggle-button:hover {
+    border-color: #0d6efd;
+    background-color: #F8F9FA;
+  }
+  
+  .toggle-button.active {
+    background-color: #F5EFE7;
+    border-color: black;
+  }
+  
+  .toggle-button img {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .book-image {
+    height: 200px;
+  }
+  
+  .nav-con {
+    height: 60px;
+    position: relative;
+  }
+  
+  .logo-img {
+    height: 30px;
+  }
+  
+  .search-bar-btn {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0000000D;
+  }
+  
+  .search-bar {
+    max-width: 500px;
+    width: 100%;
+  }
+  
+  .buy-now {
+    width: 100px;
+    height: 36px;
+    border-radius: 7.2px;
+    padding: 7.2px 14.4px;
+    background-color: #16423C;
+    color: #FFFFFF;
+  }
+  
+  .welcome {
+    background-color: #F5EFE7;
+    border-radius: 15px;
+    flex: 0;
+  }
+  
+  .welcome-text {
+    color: #000000;
+    text-align: left;
+  }
+  
+  .text-dark1 {
+    color: #000000;
+  }
+  
+  .text-left {
+    text-align: left;
+  }
+  
+  .icon {
+    height: 1.5em;
+    width: auto;
+    margin-right: 8px;
+  }
+  
+  .ps-5 {
+    padding-left: 5%;
+  }
+  
+  .signup-form {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .signup-form .form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  
+  .signup-form .is-invalid {
+    border-color: #dc3545;
+  }
+  
+  .signup-form .invalid-feedback {
+    color: #dc3545;
+    font-size: 0.875em;
+    margin-top: 0.25rem;
+  }
+  
+  .signup-form .btn-outline-primary {
+    border: 1px solid #dee2e6;
+  }
+  
+  .signup-form .btn-outline-primary:hover {
+    background-color: #f8f9fa;
+  }
+
+/* کلاس error برای فیلدهای دارای خطا */
+.form-control.error {
+    border: 1px solid red !important;  /* قرمز شدن مرز فیلدهای دارای خطا */
+  }
+  
+  /* استایل پیغام‌های خطا */
+  .text-danger {
+    color: #dc3545;  /* رنگ قرمز برای خطا */
+    size: 1px;
+  }
+  
+  .text-success {
+    color: #28a745;  /* رنگ سبز برای موفقیت */
+    size: 1px;
+  }
+  

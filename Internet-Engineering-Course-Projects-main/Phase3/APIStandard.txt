@@ -1,0 +1,23 @@
+/api/users  ->  post  add_user
+/api/users/{username}   ->  get show_user_details
+/api/users/{username}/balance   ->  post add_credit
+/api/users/{username}/inventory  ->  get show_purchased_books
+/api/users/login  ->  post login
+/api/users/logout  -> post logout
+
+/api/authors     - > post add_author
+/api/authors/{name}    ->  get  show_author_details
+
+/api/books      -> post add_book
+/api/books/{title}   ->  get  show_book_details
+/api/books/{title}/content  -> get show_book_content
+/api/books/{title}/reviews  -> get show_book_reviews
+/api/books/{title}/reviews   -> post    add_review
+
+/api/users/{username}/carts  -> post add_cart
+/api/users/{username}/carts/{title}  -> delete  remove_cart
+/api/users/{username}/carts/borrow   -> post borrow_book
+/api/users/{username}/carts/     ->  get show_cart
+
+/api/users/{username}/orders/purchase  -> post  purchase_cart
+/api/users/{username}/orders  ->  get show_purchase_history

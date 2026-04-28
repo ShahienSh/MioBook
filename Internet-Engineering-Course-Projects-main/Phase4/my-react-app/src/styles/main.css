@@ -1,0 +1,16 @@
+/* @import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities'; */
+
+/* src/index.css */
+@tailwind base;       /* ← Tailwind's reset & base styles */
+@tailwind components; /* ← Component classes (if used) */
+@tailwind utilities;  /* ← Utility classes */
+
+/* Custom styles */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+

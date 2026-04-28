@@ -1,0 +1,21 @@
+package repositories;
+
+import models.Feedback;
+import models.User;
+import models.Book;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface FeedbackRepository extends JpaRepository<Feedback, Long> {
+    // Check if feedback exists for user and book
+    boolean existsByUserAndBook(User user, Book book);
+
+    // Find feedbacks for a book
+    List<Feedback> findByBook_Title(String bookTitle);
+
+    // Find feedbacks by user ID
+    List<Feedback> findByUser_Id(Long userId);
+}

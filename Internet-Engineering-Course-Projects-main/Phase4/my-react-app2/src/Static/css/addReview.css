@@ -1,0 +1,40 @@
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 600px;
+    max-width: 90%;
+  }
+  
+  .star-rating button {
+    font-size: 24px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    outline: none;
+    transition: color 0.2s;
+  }
+  
+  .star-rating .text-warning {
+    color: #ffc107 !important;
+  }
+  
+  .star-rating .text-secondary {
+    color: #6c757d !important;
+  }
+  
+  /* Existing styles remain the same */

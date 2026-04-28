@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomePage</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+    <!-- <link href="../Static/css/bootstrap-5.3.3-dist/bootstrap.min.css" rel="stylesheet"> -->
+    <link href="../Static/css/bootstrap-5.3.3-dist/bootstrap.css" rel="stylesheet">
+    <link href="../Static/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar bg-white" >
+        <div class="container-fluid d-flex align-items-center nav-con">
+            <!-- Left elements (Logo) -->
+            <div class="d-flex ps-5" >
+                <a class="navbar-brand me-2 mb-1" href="#">
+                    <img class="logo-img" src="../Static/images/logo.png" alt="Logo" />
+                </a>
+            </div>
+
+            <!-- Centered Search Bar with Dropdown -->
+            <div class="d-flex justify-content-center align-items-center search-bar-btn">
+                <!-- Dropdown for Search Category -->
+                <div class="dropdown me-2">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                        Author
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <li><a class="dropdown-item" href="#">Author</a></li>
+                        <li><a class="dropdown-item" href="#">Book</a></li>
+                    </ul>
+                </div>
+
+                <!-- Search Bar -->
+                <form class="input-group w-auto my-auto d-none d-sm-flex search-bar">
+                    <input
+                        autocomplete="off"
+                        type="search"
+                        class="form-control rounded form-control w-25"
+                        placeholder="Search"
+                    />
+                    <span class="input-group-text border-0 d-none d-lg-flex">
+                        <i class="fas fa-search"></i>
+                    </span>
+                </form>
+            </div>
+
+            <!-- Right elements (Placeholder for future content) -->
+            <div>
+                <button type="button" class="form-control buy-now" >
+                    Buy now
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar -->
+
+    <br>
+    <br>
+    
+    <!-- Block with Welcome Message and Picture -->
+    <div class="container welcome" >
+        <!-- Paragraph on the Left -->
+        <div class="col-8 p-2" >
+            <p class="text-left text-dark" >
+                Page not Found
+            </p>
+        </div>
+
+        <!-- Picture on the Right -->
+        <div class="col-4">
+            <img class="img-fluid p-3" src="../Static/images/404.png">
+        </div>
+    </div>
+
+
+    
+    <!-- Footer -->
+    <footer>
+        <div>
+            Copyright © 2025 - MioBook
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="../Static/js/bootstrap-5.3.3-dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script> -->
+</body>
+</html>

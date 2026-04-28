@@ -1,0 +1,852 @@
+package org.example;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
+
+public class MioBook {
+    private final Map<String, Object> response = new HashMap<>();
+
+    private final Map<String, User> users = new HashMap<>();
+    private final Map<String, Author> authors = new HashMap<>();
+    private final Map<String, Book> books = new HashMap<>();
+    private final Map<String, Cart> carts = new HashMap<>();
+    private final Map<String, Order> orders = new HashMap<>();
+    private final Map<String, OwnerBook> owners = new HashMap<>();
+    private final Map<String, List<Borrow>> borrows = new HashMap<>();
+    private final Map<String, List<Review>> comments = new HashMap<>();
+
+    public void checkAndRemoveExpiredBorrows() {
+        LocalDateTime now = LocalDateTime.now();
+
+        for (Map.Entry<String, List<Borrow>> entry : borrows.entrySet()) {
+            String username = entry.getKey();
+            List<Borrow> userBorrows = entry.getValue();
+
+            for (Borrow borrow : userBorrows) {
+                if (now.isAfter(borrow.getEnd())) {
+                    owners.get(username).removeBook(borrow.getBook());
+                    entry.getValue().remove(borrow);
+                }
+            }
+        }
+    }
+
+
+    public Map<String, Object> add_user(Map<String, Object> com) {
+        response.clear();
+        response.put("success", true);
+        response.put("message", "User added successfully.");
+
+        String role = (String) com.get("role");
+        if (!"admin".equals(role) && !"customer".equals(role)) {
+            response.put("success", false);
+            response.put("message", "We only support customer and admin users!");
+            return response;
+        }
+
+        String username = (String) com.get("username");
+        if (users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "Username is already taken!");
+            return response;
+        }
+
+        if (!Pattern.matches("^[a-zA-Z0-9_-]+$", username)) {
+            response.put("success", false);
+            response.put("message", "Username should only contain numbers, _, - and English letters!");
+            return response;
+        }
+
+        String password = (String) com.get("password");
+        if (password.length() < 4) {
+            response.put("success", false);
+            response.put("message", "Password is too short!");
+            return response;
+        }
+
+        String email = (String) com.get("email");
+        for (User u : users.values()) {
+            if (u.getEmail().equals(email)) {
+                response.put("success", false);
+                response.put("message", "Email is already taken!");
+                return response;
+            }
+        }
+
+        if (!Pattern.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$", email)) {
+            response.put("success", false);
+            response.put("message", "Email is not in a standard format!");
+            return response;
+        }
+
+        Map<String, String> address = (Map<String, String>) com.get("address");
+        if (address.get("country") == null || address.get("city") == null) {
+            response.put("success", false);
+            response.put("message", "Address should contain country and city details!");
+            return response;
+        }
+
+        User user = new User(role, username, password, email, address);
+        users.put(username, user);
+        owners.put(username, new OwnerBook(user));
+        carts.put(username, new Cart(user));
+        orders.put(username, new Order(user));
+        comments.put(username, new ArrayList<>());
+        borrows.put(username, new ArrayList<>());
+        return response;
+    }
+    public Map<String, Object> add_author(Map<String, Object> com) {
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Author added successfully.");
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username) || !users.get(username).getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "User should be admin!");
+            return response;
+        }
+        User user = users.get(username);
+
+        String name = (String) com.get("name");
+        if (authors.containsKey(name)) {
+            response.put("success", false);
+            response.put("message", "Author name is already taken!");
+            return response;
+        }
+
+        String penName = (String) com.get("penName");
+        String nationality = (String) com.get("nationality");
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        LocalDate born = LocalDate.parse((String) com.get("born"), formatter);
+        LocalDate died = null;
+        if (com.get("died") != null) {
+            died = LocalDate.parse((String) com.get("died"), formatter);
+        }
+
+        Author author = new Author(name, penName, nationality, born, died);
+        authors.put(name, author);
+        return response;
+    }
+    public Map<String, Object> add_book(Map<String, Object> com) {
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Book added successfully.");
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username) || !users.get(username).getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "User should be admin!");
+            return response;
+        }
+        User user = users.get(username);
+        String title = (String) com.get("title");
+        if (books.containsKey(title)) {
+            response.put("success", false);
+            response.put("message", "Book title is already taken!");
+            return response;
+        }
+        String authorName = (String) com.get("author");
+        if (!authors.containsKey(authorName)) {
+            response.put("success", false);
+            response.put("message", "There is no author with the name given!");
+            return response;
+        }
+        List<String> genres = (List<String>) com.get("genres");
+        if (genres == null || genres.isEmpty()) {
+            response.put("success", false);
+            response.put("message", "At least one genre should be written!");
+            return response;
+        }
+        String publisher = (String) com.get("publisher");
+        int year = (int) com.get("year");
+        int price = (int) com.get("price"); //cents
+        String synopsis = (String) com.get("synopsis");
+        String content = (String) com.get("content");
+        Author author = authors.get(authorName);
+        Book book = new Book(title, author, publisher, year, genres, price, synopsis, content);
+        books.put(title, book);
+        return response;
+    }
+    public Map<String, Object> add_cart(Map<String, Object> com) {
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Added book to cart.");
+
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response;
+        }
+        if (users.get(username).getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "User should be customer!");
+            return response;
+        }
+        User user = users.get(username);
+
+        String title = (String) com.get("title");
+        if (!books.containsKey(title)) {
+            response.put("success", false);
+            response.put("message", "Book doesn't exist!");
+            return response;
+        }
+        Book book = books.get(title);
+
+        Cart cart = carts.get(username);
+        if (cart.getBooks().size()==10){
+            response.put("success", false);
+            response.put("message", "Carts should contain at most 10 books!");
+            return response;
+        }
+
+        OwnerBook owner = owners.get(username);
+
+        if (owner.isExist(book)){
+            response.put("success", false);
+            response.put("message", "You can't add a book, you have already!");
+            return response;
+        }
+        if (cart.getAddress(book)!=-1){
+            response.put("success", false);
+            response.put("message", "You have already this book in your cart!");
+            return response;
+        }
+
+        carts.get(username).add_cart(book);
+        return response;
+    }
+    public Map<String, Object> remove_cart(Map<String, Object> com) {
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Removed book from cart.");
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response;
+        }
+        User user = users.get(username);
+        if (user.getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "User should be customer!");
+            return response;
+        }
+
+
+        if (!carts.containsKey(username)){
+            response.put("success", false);
+            response.put("message", "This user doesn't have any active cart!");
+            return response;
+        }
+
+        String title = (String) com.get("title");
+        if (!books.containsKey(title)) {
+            response.put("success", false);
+            response.put("message", "Book doesn't exist!");
+            return response;
+        }
+        Cart cart = carts.get(username);
+
+        if (cart.getBooks().size()==0){
+            response.put("success", false);
+            response.put("message", "This cart is empty!");
+            return response;
+        }
+
+        Book book = books.get(title);
+        if (cart.getAddress(book)==-1){
+            response.put("success", false);
+            response.put("message", "The selected cart doesn't have this specific book!");
+            return response;
+        }
+
+        carts.get(username).remove_cart(book);
+        return response;
+    }
+    public Map<String, Object> add_credit(Map<String, Object> com) {
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Credit added successfully.");
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response;
+        }
+        User user = users.get(username);
+        if (user.getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "User should be customer!");
+            return response;
+        }
+
+        int credit = (int) com.get("credit");
+        if (credit<=0){
+            response.put("success", false);
+            response.put("message", "Credit should be greater that 0!");
+            return response;
+        }
+        if (credit<1000){
+            response.put("success", false);
+            response.put("message", "Credit should be at least 1000 cents!");
+            return response;
+        }
+
+        users.get(username).add_credit(credit);
+        return response;
+    }
+    public Map<String, Object> purchase_cart(Map<String, Object> com) {
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Purchase completed successfully.");
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response; // Return early without adding data
+        }
+
+        User user = users.get(username);
+
+        if (user.getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "User should be customer!");
+            return response; // Return early without adding data
+        }
+
+        if (!carts.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "This user doesn't have any active cart!");
+            return response; // Return early without adding data
+        }
+
+        Cart cart = carts.get(username);
+
+        if (cart.getBooks().isEmpty()) {
+            response.put("success", false);
+            response.put("message", "Cart is empty!");
+            return response; // Return early without adding data
+        }
+
+        if (user.getBalance() < cart.total_price()) {
+            response.put("success", false);
+            response.put("message", "Not enough money in your pocket!");
+            return response; // Return early without adding data
+        }
+
+        // If all checks pass, proceed with the purchase
+        user.add_credit(-1 * cart.total_price());
+
+        if (!orders.containsKey(username)) {
+            orders.put(username, new Order(user));
+        }
+
+        Order order = orders.get(username);
+        order.add_order(cart);
+
+        // Add data to the response only if the purchase is successful
+        Map<String, Object> data = new HashMap<>();
+        data.put("bookCount", cart.getBooks().size());
+        data.put("totalCost", cart.total_price());
+        data.put("date", LocalDateTime.now());
+
+        OwnerBook owner = owners.get(username);
+        owner.addCart(cart);
+        carts.get(username).reset_cart();
+
+        response.put("data", data); // Add data only here, after all checks pass
+        return response;
+    }
+
+    public Map<String, Object> borrow_book(Map<String, Object> com){
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Added borrowed book to cart.");
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response;
+        }
+        User user = users.get(username);
+        if (user.getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "User should be customer!");
+            return response;
+        }
+
+        String title = (String) com.get("title");
+        if (!books.containsKey(title)) {
+            response.put("success", false);
+            response.put("message", "Book doesn't exist!");
+            return response;
+        }
+
+        Book book = books.get(title);
+
+        int days = (int) com.get("days");
+        if (days>9 || days<1){
+            response.put("success", false);
+            response.put("message", "Day value should be some integer between 1, 9!");
+            return response;
+        }
+
+        if (!borrows.containsKey(username)){
+            borrows.put(username, new ArrayList<>());
+        }
+
+        Borrow borrow = new Borrow(user, book, days);
+        Cart cart = carts.get(username);
+        if (cart.getBooks().size()==10){
+            response.put("success", false);
+            response.put("message", "Carts should contain at most 10 books!");
+            return response;
+        }
+        OwnerBook owner= owners.get(username);
+        if (owner.isExist(book)){
+            response.put("success", false);
+            response.put("message", "You can't add a book, you have already!");
+            return response;
+        }
+        if (cart.getAddress(book)!=-1){
+            response.put("success", false);
+            response.put("message", "You have already this book in your cart!");
+            return response;
+        }
+
+
+        borrows.get(username).add(borrow);
+        cart.add_cart(borrow);
+        return response;
+    }
+    public Map<String, Object> add_review(Map<String, Object> com){
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Review added successfully.");
+
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response;
+        }
+        User user = users.get(username);
+        if (user.getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "User should be customer!");
+            return response;
+        }
+
+
+        String title = (String) com.get("title");
+        if (!books.containsKey(title)) {
+            response.put("success", false);
+            response.put("message", "Book doesn't exist!");
+            return response;
+        }
+        Book book = books.get(title);
+
+        int rate= (int) com.get("rate");
+        if (rate>5 || rate<1){
+            response.put("success", false);
+            response.put("message", "Rating should be some natural number between 1, 5!");
+            return response;
+        }
+
+        String comment = (String) com.get("comment");
+
+
+        Review review = new Review(user, book, rate, comment);
+        if (!comments.containsKey(username)){
+            comments.put(username, new ArrayList<>());
+        }
+
+        comments.get(username).add(review);
+        return response;
+    }
+    public Map<String, Object> show_user_details(Map<String, Object> com){
+        response.clear();
+        response.put("success", true);
+        response.put("message", "User details retrieved successfully.");
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response;
+        }
+        User user = users.get(username);
+        Map<String, Object> data = user.show_user_details();
+        if (user.getRole().equals("admin")){
+            data.remove("balance");
+        }
+
+        response.put("data", data);
+        return response;
+
+    }
+    public Map<String, Object> show_author_details(Map<String, Object> com){
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Author details retrieved successfully");
+
+        String name = (String) com.get("name");
+        if (!authors.containsKey(name)) {
+            response.put("success", false);
+            response.put("message", "Author doesn't exist!");
+            return response;
+        }
+        Author author = authors.get(name);
+        Map<String, Object> data = author.show_author_details();
+
+        response.put("data", data);
+        return response;
+
+    }
+    public Map<String, Object> show_book_details(Map<String, Object> com){
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Book details retrieved successfully.");
+
+        String title = (String) com.get("title");
+        if (!books.containsKey(title)) {
+            response.put("success", false);
+            response.put("message", "Book doesn't exist!");
+            return response;
+        }
+        Book book = books.get(title);
+        double averageRating = 0;
+        double sum=0, number=0;
+        for (Map.Entry<String, List<Review>> entry : comments.entrySet()) {
+            String key = entry.getKey();
+            List<Review> reviews = entry.getValue();
+            for (Review review : reviews) {
+                if (review.getBook()==book){
+                    sum = sum + (double) review.getRate();
+                    number = number + 1;
+                }
+            }
+        }
+        averageRating = sum/number;
+        Map<String, Object> data= book.show_book_details(averageRating);
+        response.put("data", data);
+        return response;
+
+    }
+    public Map<String, Object> show_book_content(Map<String, Object> com){
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Book content retrieved successfully.");
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response;
+        }
+        User user = users.get(username);
+
+
+        String title = (String) com.get("title");
+        if (!books.containsKey(title)) {
+            response.put("success", false);
+            response.put("message", "Book doesn't exist!");
+            return response;
+        }
+        Book book = books.get(title);
+
+        OwnerBook owner = owners.get(username);
+        if (!owner.isExist(book)){
+            response.put("success", false);
+            response.put("message", "You don't have access to this specific book!");
+            return response;
+        }
+
+        Map<String, Object> data = book.show_book_content();
+        response.put("data", data);
+        return response;
+
+    }
+    public Map<String, Object> show_book_reviews(Map<String, Object> com) {
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Book reviews retrieved successfully.");
+
+
+        String title = (String) com.get("title");
+        if (!books.containsKey(title)) {
+            response.put("success", false);
+            response.put("message", "Book doesn't exist!");
+            return response;
+        }
+        Book book = books.get(title);
+        Map<String, Object> data = new HashMap<>();
+        data.put("title", title);
+        ArrayList<Map<String, Object>> data_review= new ArrayList<>();
+
+        double averageRating = 0;
+        double sum=0, number=0;
+        for (Map.Entry<String, List<Review>> entry : comments.entrySet()) {
+            String key = entry.getKey();
+            List<Review> reviews = entry.getValue();
+            for (Review review : reviews) {
+                if (review.getBook()==book){
+                    data_review.add(review.show_book_review());
+                    sum = sum + (double) review.getRate();
+                    number = number + 1;
+                }
+            }
+        }
+        averageRating = sum/number;
+        data.put("reviews", data_review);
+        data.put("averageRating", averageRating);
+        response.put("data", data);
+        return response;
+    }
+    public Map<String, Object> show_cart(Map<String, Object> com) {
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Buy cart retrieved successfully.");
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response;
+        }
+        User user = users.get(username);
+        if (user.getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "User should be customer!");
+            return response;
+        }
+
+        Cart cart = carts.get(username);
+        Map<String, Object> data = new HashMap<>();
+        data.put("username", username);
+        data.put("totalCost", cart.total_price());
+
+        List<Map<String, Object>> items = cart.show_cart();
+        data.put("items", items);
+        response.put("data", data);
+        return response;
+    }
+    public Map<String, Object> show_purchase_history(Map<String, Object> com) {
+        response.clear();
+        response.put("success", true);
+        response.put("message", "Purchase history retrieved successfully.");
+
+        String username = (String) com.get("username");
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response;
+        }
+        User user = users.get(username);
+        if (user.getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "User should be customer!");
+            return response;
+        }
+
+        if (!orders.containsKey(username) || orders.get(username) == null) {
+            response.put("success", false);
+            response.put("message", "No purchase history found!(empty)");
+            return response;
+        }
+
+
+
+        Map<String, Object> data= new HashMap<>();
+        data.put("username", username);
+        data.put("purchaseHistory", orders.get(username).show_purchase_history());
+
+        response.put("data", data);
+        return response;
+    }
+
+
+    public Map<String, Object> show_purchased_books(Map<String, Object> com) {
+        Map<String, Object> response = new HashMap<>();
+        response.put("success", true);
+        response.put("message", "Purchased books retrieved successfully.");
+    
+        String username = (String) com.get("username");
+    
+        // Validate user existence
+        if (!users.containsKey(username)) {
+            response.put("success", false);
+            response.put("message", "User doesn't exist!");
+            return response;
+        }
+    
+        User user = users.get(username);
+    
+        // Ensure user is not an admin
+        if (user.getRole().equals("admin")) {
+            response.put("success", false);
+            response.put("message", "Admins cannot purchase books!");
+            return response;
+        }
+
+        // Retrieve orders of the user
+        if (!orders.containsKey(username) || orders.get(username) == null) {
+            response.put("success", false);
+            response.put("message", "No purchase history found!(empty)");
+            return response;
+        }
+    
+        Order order = orders.get(username);
+        List<Map<String, Object>> purchasedBooks = new ArrayList<>();
+    
+        // Retrieve books from purchase history
+        for (Map<String, Object> purchase : order.show_purchase_history()) {
+            List<Book> books = (List<Book>) purchase.get("items");
+    
+            for (Book book : books) {
+                boolean isBorrowed = false;
+    
+                // Check if the book is borrowed and still valid
+                if (borrows.containsKey(username)) {
+                    for (Borrow borrow : borrows.get(username)) {
+                        if (borrow.getBook().equals(book) && LocalDateTime.now().isBefore(borrow.getEnd())) {
+                            isBorrowed = true;
+                            break;
+                        }
+                    }
+                }
+    
+                // Add book details to the list
+                Map<String, Object> bookDetails = new HashMap<>();
+                bookDetails.put("title", book.getTitle());
+                bookDetails.put("author", book.getAuthor().getName());
+                bookDetails.put("publisher", book.getPublisher());
+                bookDetails.put("category", book.getGenres());
+                bookDetails.put("year", book.getYear());
+                bookDetails.put("price", book.getPrice());
+                bookDetails.put("isBorrowed", isBorrowed);
+    
+                purchasedBooks.add(bookDetails);
+            }
+        }
+    
+        // Return final response
+        Map<String, Object> data = new HashMap<>();
+        data.put("username", username);
+        data.put("books", purchasedBooks);
+        response.put("data", data);
+    
+        return response;
+    }
+
+    public Map<String, Object> search_books_by_title(Map<String, Object> com) {
+        Map<String, Object> response = new HashMap<>();
+        String title = (String) com.get("title");
+    
+        List<Map<String, Object>> matchedBooks = new ArrayList<>();
+        for (Book book : books.values()) {
+            if (book.getTitle().toLowerCase().contains(title.toLowerCase())) {
+                matchedBooks.add(formatBook(book));
+            }
+        }
+    
+        response.put("success", true);
+        response.put("message", "Books containing '" + title + "' in their title:");
+        response.put("data", Map.of("search", title, "books", matchedBooks));
+    
+        return response;
+    }
+    
+    public Map<String, Object> search_books_by_author(Map<String, Object> com) {
+        Map<String, Object> response = new HashMap<>();
+        String authorName = (String) com.get("name");
+    
+        List<Map<String, Object>> matchedBooks = new ArrayList<>();
+        for (Book book : books.values()) {
+            if (book.getAuthor().getName().toLowerCase().contains(authorName.toLowerCase())) {
+                matchedBooks.add(formatBook(book));
+            }
+        }
+    
+        response.put("success", true);
+        response.put("message", "Books by '" + authorName + "':");
+        response.put("data", Map.of("search", authorName, "books", matchedBooks));
+    
+        return response;
+    }
+    
+    public Map<String, Object> search_books_by_genre(Map<String, Object> com) {
+        Map<String, Object> response = new HashMap<>();
+        String genre = (String) com.get("genre");
+    
+        List<Map<String, Object>> matchedBooks = new ArrayList<>();
+        for (Book book : books.values()) {
+            if (book.getGenres().contains(genre)) {
+                matchedBooks.add(formatBook(book));
+            }
+        }
+    
+        response.put("success", true);
+        response.put("message", "Books in the '" + genre + "' genre:");
+        response.put("data", Map.of("search", genre, "books", matchedBooks));
+    
+        return response;
+    }
+    
+    public Map<String, Object> search_books_by_year(Map<String, Object> com) {
+        Map<String, Object> response = new HashMap<>();
+        int from = Integer.parseInt((String) com.get("from"));
+        int to = Integer.parseInt((String) com.get("to"));
+    
+        // Validate year range
+        if (from > to) {
+            response.put("success", false);
+            response.put("message", "Invalid year range: 'from' must be less than or equal to 'to'.");
+            return response;
+        }
+    
+        List<Map<String, Object>> matchedBooks = new ArrayList<>();
+        for (Book book : books.values()) {
+            int bookYear = book.getYear();
+            if (bookYear >= from && bookYear <= to) {
+                matchedBooks.add(formatBook(book));
+            }
+        }
+    
+        response.put("success", true);
+        response.put("message", "Books published from " + from + " to " + to + ":");
+        response.put("data", Map.of("search", from + "-" + to, "books", matchedBooks));
+    
+        return response;
+    }
+    
+    // Helper method to format book details
+    private Map<String, Object> formatBook(Book book) {
+        Map<String, Object> bookDetails = new HashMap<>();
+        bookDetails.put("title", book.getTitle());
+        bookDetails.put("author", book.getAuthor().getName());
+        bookDetails.put("publisher", book.getPublisher());
+        bookDetails.put("genres", book.getGenres());
+        bookDetails.put("year", book.getYear());
+        bookDetails.put("price", book.getPrice());
+        bookDetails.put("synopsis", book.getSynopsis());
+        return bookDetails;
+    }
+    
+}

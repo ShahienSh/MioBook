@@ -1,0 +1,30 @@
+.author-card {
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .author-name {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+  }
+  
+  .detail-item {
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+  
+  /* For mobile view - single column */
+  @media (max-width: 767.98px) {
+    .author-card {
+      margin-bottom: 1rem;
+    }
+  }
+  
+  /* For desktop view - two columns */
+  @media (min-width: 768px) {
+    .col-md-6 {
+      padding: 0 0.5rem;
+    }
+  }
